@@ -1,0 +1,23 @@
+name: Windows Build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore StudentRegistrationForm.sln
+      - name: Build
+        run: dotnet build StudentRegistrationForm.sln --configuration Release --no-restore
